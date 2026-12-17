@@ -1,0 +1,60 @@
+{
+  "config": "config-feedforward.txt",
+  "generation_budget": 30,
+  "runs": [
+    {
+      "seed": 0,
+      "generations_to_solve": 2,
+      "best_fitness": 415.0000000000151
+    },
+    {
+      "seed": 1,
+      "generations_to_solve": 2,
+      "best_fitness": 415.0000000000151
+    },
+    {
+      "seed": 2,
+      "generations_to_solve": 1,
+      "best_fitness": 388.6000000000116
+    },
+    {
+      "seed": 3,
+      "generations_to_solve": 2,
+      "best_fitness": 415.0000000000151
+    },
+    {
+      "seed": 4,
+      "generations_to_solve": 2,
+      "best_fitness": 415.0000000000151
+    },
+    {
+      "seed": 5,
+      "generations_to_solve": 1,
+      "best_fitness": 205.1999999999955
+    },
+    {
+      "seed": 6,
+      "generations_to_solve": 2,
+      "best_fitness": 415.0000000000151
+    },
+    {
+      "seed": 7,
+      "generations_to_solve": 1,
+      "best_fitness": 415.0000000000151
+    },
+    {
+      "seed": 8,
+      "generations_to_solve": 2,
+      "best_fitness": 415.0000000000151
+    },
+    {
+      "seed": 9,
+      "generations_to_solve": 2,
+      "best_fitness": 415.0000000000151
+    }
+  ],
+  "mean_generations": 1.7,
+  "max_generations": 2,
+  "unsolved_runs": 0,
+  "plot": "docs/seed_sweep.png"
+}

@@ -9,6 +9,7 @@ import neat
 
 from neat_flappy.assets import FLOOR_Y, ensure_pygame_display, load_assets
 from neat_flappy.game import Base, Bird, Pipe, is_out_of_bounds
+from neat_flappy.plotting import fitness_history, plot_training_curve
 from neat_flappy.trainer import evaluate_network, load_network, train
 
 
@@ -87,6 +88,11 @@ def test_neat_training_and_evaluation_smoke(tmp_path: Path) -> None:
     assert len(stats.most_fit_genomes) >= 1
     assert winner.fitness is not None
 
+    hist = fitness_history(stats)
+    assert len(hist["best"]) == len(hist["mean"]) == len(hist["stdev"]) >= 1
+    plot_path = plot_training_curve(stats, tmp_path / "curve.png")
+    assert plot_path.is_file() and plot_path.stat().st_size > 0
+
     loaded = load_network(model_out)
     assert isinstance(loaded, neat.nn.FeedForwardNetwork)
 
@@ -100,3 +106,30 @@ def test_neat_training_and_evaluation_smoke(tmp_path: Path) -> None:
     )
     assert len(summary.episodes) == 2
     assert summary.mean_steps > 0
+
+
+def test_cli_sweep_reports_per_seed_results(tmp_path: Path) -> None:
+    import json
+
+    from neat_flappy.cli import main
+
+    repo_root = Path(__file__).resolve().parents[1]
+    out_json = tmp_path / "sweep.json"
+    out_png = tmp_path / "sweep.png"
+    rc = main(
+        [
+            "sweep",
+            "--config", str(repo_root / "config-feedforward.txt"),
+            "--seeds", "2",
+            "--generations", "3",
+            "--max-steps", "150",
+            "--max-score", "2",
+            "--plot", str(out_png),
+            "--json-out", str(out_json),
+        ]
+    )
+    assert rc == 0
+    data = json.loads(out_json.read_text(encoding="utf-8"))
+    assert len(data["runs"]) == 2
+    assert all(1 <= r["generations_to_solve"] <= 3 for r in data["runs"])
+    assert out_png.is_file()
